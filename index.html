@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Precios Vidra Plastic</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #f6f8fb;
+    --panel: #ffffff;
+    --ink: #172033;
+    --muted: #667085;
+    --line: #d8dee8;
+    --line-strong: #b8c2d2;
+    --brand: #0f766e;
+    --brand-dark: #115e59;
+    --danger: #b42318;
+    --danger-bg: #fff1f0;
+    --warn-bg: #fff7db;
+    --warn: #8a5a00;
+    --ok-bg: #e8f7ef;
+    --ok: #087443;
+    --skip-bg: #eef2f7;
+    --skip: #475467;
+    --radius: 8px;
+    --shadow: 0 8px 22px rgba(15, 23, 42, .08);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+
+  header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: 20px; letter-spacing: -.01em; }
+  h2 { font-size: 16px; }
+  .subtitle { color: var(--muted); font-size: 13px; margin-top: 3px; }
+
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .notice {
+    border: 1px solid #9bd8d1;
+    background: #e9fbf8;
+    color: #0d5f59;
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    line-height: 1.45;
+  }
+
+  .notice strong { display: block; margin-bottom: 2px; }
+
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .metric {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+
+  .metric strong { display: block; font-size: 18px; }
+  .metric span { color: var(--muted); font-size: 12px; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .panel-head {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .panel-body { padding: 16px; }
+  .stack { display: grid; gap: 12px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row.wrap { flex-wrap: wrap; }
+  .grow { flex: 1; }
+
+  label {
+    display: grid;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 650;
+  }
+
+  input, select {
+    width: 100%;
+    min-height: 38px;
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    outline: none;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, .12);
+  }
+
+  input.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  button {
+    min-height: 38px;
+    border: 0;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+  }
+
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-secondary { background: #eef2f7; color: var(--ink); }
+  .btn-secondary:hover { background: #e4eaf2; }
+  .btn-danger { background: var(--danger-bg); color: var(--danger); }
+  .btn-ghost { background: transparent; color: var(--muted); }
+  .btn-ghost:hover { background: #f1f4f8; color: var(--ink); }
+  .btn-full { width: 100%; }
+
+  .status {
+    min-height: 26px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 4px 10px;
+    background: #eef2f7;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .status.ok { background: var(--ok-bg); color: var(--ok); }
+  .status.warn { background: var(--warn-bg); color: var(--warn); }
+  .status.skip { background: var(--skip-bg); color: var(--skip); }
+
+  .product-list {
+    max-height: 610px;
+    overflow: auto;
+  }
+
+  .product-item {
+    width: 100%;
+    min-height: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    padding: 12px 16px;
+    display: block;
+    text-align: left;
+  }
+
+  .product-item:hover, .product-item.active { background: #f3f7fb; }
+  .product-title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .product-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 800;
+  }
+  .product-name {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--line-strong);
+    flex: 0 0 auto;
+    margin-top: 4px;
+  }
+  .dot.done { background: var(--ok); }
+  .dot.skipped { background: var(--skip); }
+
+  .current-product {
+    display: grid;
+    gap: 6px;
+  }
+  .current-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 22px;
+    font-weight: 850;
+  }
+  .current-name {
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    text-align: left;
+    padding: 10px 12px;
+    background: #f7f9fc;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+
+  tr:last-child td { border-bottom: 0; }
+  td.actions { width: 1%; white-space: nowrap; text-align: right; }
+
+  .empty {
+    padding: 42px 18px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(15, 23, 42, .45);
+  }
+
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: min(820px, 100%);
+    max-height: min(760px, 90vh);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--panel);
+    border-radius: var(--radius);
+    box-shadow: 0 22px 70px rgba(15, 23, 42, .28);
+  }
+
+  .modal-body {
+    padding: 16px;
+    overflow: auto;
+  }
+
+  pre {
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #f8fafc;
+    overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 860px) {
+    .header-inner { align-items: flex-start; flex-direction: column; }
+    .layout { grid-template-columns: 1fr; }
+    .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .row.mobile-stack { display: grid; }
+    .product-list { max-height: 360px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Precios Vidra Plastic</h1>
+      <p class="subtitle">Selecciona un producto, agrega rangos generales por código y pasa al siguiente.</p>
+    </div>
+    <div class="row wrap">
+      <button class="btn-secondary" id="importButton" type="button">Importar avance</button>
+      <button class="btn-primary" id="exportButton" type="button">Ver y descargar CSV</button>
+      <input class="hidden" id="fileInput" type="file" accept=".csv,text/csv" />
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="notice">
+    <strong>Instrucciones</strong>
+    Haz click en un producto, escribe la cantidad mínima y el precio unitario, presiona Agregar y continúa.
+    Si no sabes el precio, usa Saltar. Al final descarga el CSV.
+  </div>
+
+  <div class="summary" id="summary"></div>
+
+  <div class="layout">
+    <aside class="panel">
+      <div class="panel-head">
+        <h2>Productos</h2>
+        <span class="status" id="saveStatus">Cargando</span>
+      </div>
+      <div class="panel-body stack">
+        <label>
+          Buscar
+          <input id="searchInput" type="search" placeholder="Código o nombre" autocomplete="off" />
+        </label>
+        <div class="row">
+          <button class="btn-secondary btn-full" id="pendingButton" type="button">Siguiente pendiente</button>
+          <button class="btn-ghost" id="clearSearchButton" type="button">Limpiar</button>
+        </div>
+      </div>
+      <div class="product-list" id="productList"></div>
+    </aside>
+
+    <section class="stack">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Producto actual</h2>
+          <span class="status" id="productStatus">Pendiente</span>
+        </div>
+        <div class="panel-body stack">
+          <div class="current-product">
+            <div class="current-code" id="currentCode">-</div>
+            <div class="current-name" id="currentName">Cargando productos...</div>
+          </div>
+          <div class="row wrap">
+            <button class="btn-secondary" id="copyCodeButton" type="button">Copiar código</button>
+            <button class="btn-secondary" id="skipButton" type="button">Saltar producto</button>
+            <button class="btn-danger" id="clearRangesButton" type="button">Borrar rangos</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Agregar rango</h2>
+          <button class="btn-secondary" id="quickBaseButton" type="button">Desde 1</button>
+        </div>
+        <div class="panel-body">
+          <form class="row mobile-stack" id="rangeForm">
+            <label style="width: 180px">
+              Desde cantidad
+              <input id="qtyInput" type="number" min="1" step="1" inputmode="numeric" placeholder="1" required />
+            </label>
+            <label style="width: 190px">
+              Precio unitario
+              <input id="priceInput" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required />
+            </label>
+            <button class="btn-primary" type="submit">Agregar rango</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Rangos de este código</h2>
+          <button class="btn-primary" id="doneNextButton" type="button">Guardar y siguiente</button>
+        </div>
+        <div id="rangesWrap"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="previewModal">
+  <div class="modal">
+    <div class="panel-head">
+      <h2>CSV listo</h2>
+      <button class="btn-ghost" id="closePreviewButton" type="button">Cerrar</button>
+    </div>
+    <div class="modal-body stack">
+      <p class="subtitle" id="validationText"></p>
+      <pre id="csvPreview"></pre>
+    </div>
+    <div class="panel-head">
+      <button class="btn-secondary" id="copyCsvButton" type="button">Copiar texto</button>
+      <button class="btn-primary" id="downloadButton" type="button">Descargar precios.csv</button>
+    </div>
+  </div>
+</div>
+
+<script src="productos-data.js"></script>
+<script>
+const PRODUCT_CSV_URL = 'productos.csv';
+const STORAGE_KEY = 'vidra-price-capture-v1';
+const HEADERS = ['codigo', 'min_qty', 'precio'];
+
+let products = [];
+let state = {
+  selectedCode: '',
+  skipped: {},
+  rangesByCode: {},
+};
+let saveTimer = null;
+
+const els = {
+  summary: document.getElementById('summary'),
+  productList: document.getElementById('productList'),
+  searchInput: document.getElementById('searchInput'),
+  clearSearchButton: document.getElementById('clearSearchButton'),
+  pendingButton: document.getElementById('pendingButton'),
+  saveStatus: document.getElementById('saveStatus'),
+  productStatus: document.getElementById('productStatus'),
+  currentCode: document.getElementById('currentCode'),
+  currentName: document.getElementById('currentName'),
+  copyCodeButton: document.getElementById('copyCodeButton'),
+  skipButton: document.getElementById('skipButton'),
+  clearRangesButton: document.getElementById('clearRangesButton'),
+  quickBaseButton: document.getElementById('quickBaseButton'),
+  rangeForm: document.getElementById('rangeForm'),
+  qtyInput: document.getElementById('qtyInput'),
+  priceInput: document.getElementById('priceInput'),
+  doneNextButton: document.getElementById('doneNextButton'),
+  rangesWrap: document.getElementById('rangesWrap'),
+  importButton: document.getElementById('importButton'),
+  exportButton: document.getElementById('exportButton'),
+  fileInput: document.getElementById('fileInput'),
+  previewModal: document.getElementById('previewModal'),
+  validationText: document.getElementById('validationText'),
+  csvPreview: document.getElementById('csvPreview'),
+  closePreviewButton: document.getElementById('closePreviewButton'),
+  copyCsvButton: document.getElementById('copyCsvButton'),
+  downloadButton: document.getElementById('downloadButton'),
+};
+
+function normalizeCode(value) {
+  return String(value ?? '').trim().replace(/^0+(?=\d)/, '');
+}
+
+function normalizeQty(value) {
+  const parsed = Number.parseInt(String(value ?? '').trim(), 10);
+  return Number.isFinite(parsed) && parsed > 0 ? String(parsed) : '';
+}
+
+function normalizePrice(value) {
+  const raw = String(value ?? '').trim().replace(',', '.');
+  const parsed = Number.parseFloat(raw);
+  if (!Number.isFinite(parsed) || parsed <= 0) return '';
+  return parsed.toFixed(2);
+}
+
+function splitCsvLine(line) {
+  const result = [];
+  let current = '';
+  let quoted = false;
+
+  for (let i = 0; i < line.length; i += 1) {
+    const char = line[i];
+    if (char === '"') {
+      if (quoted && line[i + 1] === '"') {
+        current += '"';
+        i += 1;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (char === ',' && !quoted) {
+      result.push(current);
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  result.push(current);
+  return result;
+}
+
+function parseCsv(text) {
+  const lines = String(text || '').replace(/^\ufeff/, '').split(/\r?\n/).filter((line) => line.trim());
+  if (!lines.length) return [];
+  const headers = splitCsvLine(lines[0]).map((header) => header.trim().toLowerCase());
+  return lines.slice(1).map((line) => {
+    const cells = splitCsvLine(line);
+    const row = {};
+    headers.forEach((header, index) => { row[header] = cells[index]?.trim() || ''; });
+    return row;
+  });
+}
+
+function csvCell(value) {
+  const text = String(value ?? '');
+  return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function loadProducts() {
+  if (Array.isArray(window.VIDRA_PRODUCTS) && window.VIDRA_PRODUCTS.length > 0) {
+    const seen = new Set();
+    products = window.VIDRA_PRODUCTS
+      .map((row) => ({
+        codigo: normalizeCode(row.codigo),
+        nombre: String(row.nombre ?? '').trim(),
+      }))
+      .filter((product) => {
+        if (!product.codigo || !product.nombre || seen.has(product.codigo)) return false;
+        seen.add(product.codigo);
+        return true;
+      })
+      .sort((a, b) => a.codigo.localeCompare(b.codigo, undefined, { numeric: true }));
+    return;
+  }
+
+  const response = await fetch(PRODUCT_CSV_URL, { cache: 'no-store' });
+  if (!response.ok) throw new Error(`No se pudo cargar ${PRODUCT_CSV_URL}`);
+  const rows = parseCsv(await response.text());
+  const seen = new Set();
+  products = rows
+    .map((row) => ({
+      codigo: normalizeCode(row.codigo),
+      nombre: String(row.nombre ?? '').trim(),
+    }))
+    .filter((product) => {
+      if (!product.codigo || !product.nombre || seen.has(product.codigo)) return false;
+      seen.add(product.codigo);
+      return true;
+    })
+    .sort((a, b) => a.codigo.localeCompare(b.codigo, undefined, { numeric: true }));
+}
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    state = {
+      selectedCode: normalizeCode(saved.selectedCode) || '',
+      skipped: saved.skipped && typeof saved.skipped === 'object' ? saved.skipped : {},
+      rangesByCode: saved.rangesByCode && typeof saved.rangesByCode === 'object' ? saved.rangesByCode : {},
+    };
+  } catch {
+    state = { selectedCode: '', skipped: {}, rangesByCode: {} };
+  }
+  if (!state.selectedCode || !products.some((product) => product.codigo === state.selectedCode)) {
+    state.selectedCode = products[0]?.codigo || '';
+  }
+}
+
+function scheduleSave() {
+  els.saveStatus.textContent = 'Guardando';
+  els.saveStatus.className = 'status warn';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    els.saveStatus.textContent = 'Guardado';
+    els.saveStatus.className = 'status ok';
+  }, 250);
+}
+
+function currentProduct() {
+  return products.find((product) => product.codigo === state.selectedCode) || products[0] || null;
+}
+
+function rangesFor(code) {
+  if (!state.rangesByCode[code]) state.rangesByCode[code] = [];
+  return state.rangesByCode[code];
+}
+
+function isDone(code) {
+  return rangesFor(code).some((range) => normalizeQty(range.min_qty) && normalizePrice(range.precio));
+}
+
+function isSkipped(code) {
+  return Boolean(state.skipped[code]);
+}
+
+function statusFor(code) {
+  if (isDone(code)) return 'done';
+  if (isSkipped(code)) return 'skipped';
+  return 'pending';
+}
+
+function selectCode(code) {
+  state.selectedCode = code;
+  render();
+  scheduleSave();
+}
+
+function nextPending() {
+  const startIndex = Math.max(0, products.findIndex((product) => product.codigo === state.selectedCode));
+  const ordered = [...products.slice(startIndex + 1), ...products.slice(0, startIndex + 1)];
+  const next = ordered.find((product) => statusFor(product.codigo) === 'pending');
+  if (next) selectCode(next.codigo);
+}
+
+function addRange(qty, price) {
+  const product = currentProduct();
+  if (!product) return;
+
+  const minQty = normalizeQty(qty);
+  const normalizedPrice = normalizePrice(price);
+  if (!minQty) {
+    alert('La cantidad minima debe ser mayor o igual a 1.');
+    els.qtyInput.focus();
+    return;
+  }
+  if (!normalizedPrice) {
+    alert('El precio debe ser mayor a 0.');
+    els.priceInput.focus();
+    return;
+  }
+
+  const ranges = rangesFor(product.codigo);
+  const existing = ranges.find((range) => range.min_qty === minQty);
+  if (existing) {
+    existing.precio = normalizedPrice;
+  } else {
+    ranges.push({ min_qty: minQty, precio: normalizedPrice });
+  }
+  ranges.sort((a, b) => Number(a.min_qty) - Number(b.min_qty));
+  delete state.skipped[product.codigo];
+
+  els.qtyInput.value = '';
+  els.priceInput.value = '';
+  render();
+  scheduleSave();
+  els.qtyInput.focus();
+}
+
+function removeRange(minQty) {
+  const product = currentProduct();
+  if (!product) return;
+  state.rangesByCode[product.codigo] = rangesFor(product.codigo).filter((range) => range.min_qty !== minQty);
+  render();
+  scheduleSave();
+}
+
+function clearRanges() {
+  const product = currentProduct();
+  if (!product || !rangesFor(product.codigo).length) return;
+  if (!confirm(`¿Borrar los rangos de ${product.codigo}?`)) return;
+  state.rangesByCode[product.codigo] = [];
+  render();
+  scheduleSave();
+}
+
+function toggleSkip() {
+  const product = currentProduct();
+  if (!product) return;
+  if (isSkipped(product.codigo)) delete state.skipped[product.codigo];
+  else state.skipped[product.codigo] = true;
+  render();
+  scheduleSave();
+  if (isSkipped(product.codigo)) nextPending();
+}
+
+function exportRows() {
+  const rows = [];
+  for (const product of products) {
+    if (isSkipped(product.codigo)) continue;
+    for (const range of rangesFor(product.codigo)) {
+      const minQty = normalizeQty(range.min_qty);
+      const precio = normalizePrice(range.precio);
+      if (!minQty || !precio) continue;
+      rows.push({ codigo: product.codigo, min_qty: minQty, precio });
+    }
+  }
+
+  const deduped = new Map();
+  for (const row of rows) deduped.set(`${row.codigo}__${row.min_qty}`, row);
+
+  return [...deduped.values()].sort((a, b) => {
+    const codeSort = a.codigo.localeCompare(b.codigo, undefined, { numeric: true });
+    if (codeSort !== 0) return codeSort;
+    return Number(a.min_qty) - Number(b.min_qty);
+  });
+}
+
+function buildCsv() {
+  const lines = [HEADERS.join(',')];
+  for (const row of exportRows()) {
+    lines.push(HEADERS.map((header) => csvCell(row[header])).join(','));
+  }
+  return `${lines.join('\n')}\n`;
+}
+
+function openPreview() {
+  const rows = exportRows();
+  els.validationText.textContent = rows.length
+    ? `${rows.length} rangos validos. Se exportan solo productos con precio; los saltados no aparecen.`
+    : 'No hay rangos validos para exportar.';
+  els.csvPreview.textContent = buildCsv();
+  els.previewModal.classList.add('open');
+}
+
+function closePreview() {
+  els.previewModal.classList.remove('open');
+}
+
+function downloadCsv() {
+  const blob = new Blob(['\ufeff' + buildCsv()], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'precios.csv';
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+async function copyCsv() {
+  await navigator.clipboard.writeText(buildCsv());
+  const original = els.copyCsvButton.textContent;
+  els.copyCsvButton.textContent = 'Copiado';
+  setTimeout(() => { els.copyCsvButton.textContent = original; }, 1400);
+}
+
+function importProgress(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const rows = parseCsv(reader.result);
+    let imported = 0;
+
+    for (const row of rows) {
+      const codigo = normalizeCode(row.codigo);
+      const minQty = normalizeQty(row.min_qty);
+      const precio = normalizePrice(row.precio);
+      if (!codigo || !minQty || !precio || !products.some((product) => product.codigo === codigo)) continue;
+      const ranges = rangesFor(codigo);
+      const existing = ranges.find((range) => range.min_qty === minQty);
+      if (existing) existing.precio = precio;
+      else ranges.push({ min_qty: minQty, precio });
+      ranges.sort((a, b) => Number(a.min_qty) - Number(b.min_qty));
+      delete state.skipped[codigo];
+      imported += 1;
+    }
+
+    render();
+    scheduleSave();
+    alert(`Se importaron ${imported} rangos validos.`);
+    els.fileInput.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function renderSummary() {
+  const done = products.filter((product) => isDone(product.codigo)).length;
+  const skipped = products.filter((product) => isSkipped(product.codigo) && !isDone(product.codigo)).length;
+  const pending = Math.max(0, products.length - done - skipped);
+  const ranges = exportRows().length;
+  els.summary.innerHTML = `
+    <div class="metric"><strong>${products.length}</strong><span>productos cargados</span></div>
+    <div class="metric"><strong>${done}</strong><span>con precio</span></div>
+    <div class="metric"><strong>${pending}</strong><span>pendientes</span></div>
+    <div class="metric"><strong>${ranges}</strong><span>rangos para CSV</span></div>
+  `;
+}
+
+function renderProductList() {
+  const query = els.searchInput.value.trim().toLowerCase();
+  const filtered = products.filter((product) => {
+    if (!query) return true;
+    return `${product.codigo} ${product.nombre}`.toLowerCase().includes(query);
+  });
+
+  if (!filtered.length) {
+    els.productList.innerHTML = '<div class="empty">Sin resultados.</div>';
+    return;
+  }
+
+  els.productList.innerHTML = filtered.map((product) => {
+    const status = statusFor(product.codigo);
+    const rangeCount = rangesFor(product.codigo).length;
+    const label = status === 'done' ? `${rangeCount} rango${rangeCount === 1 ? '' : 's'}` : status === 'skipped' ? 'saltado' : 'pendiente';
+    return `
+      <button class="product-item ${product.codigo === state.selectedCode ? 'active' : ''}" type="button" data-code="${escapeHtml(product.codigo)}">
+        <div class="product-title">
+          <div>
+            <div class="product-code">${escapeHtml(product.codigo)}</div>
+            <div class="product-name">${escapeHtml(product.nombre)}</div>
+          </div>
+          <span class="dot ${status === 'done' ? 'done' : status === 'skipped' ? 'skipped' : ''}" title="${escapeHtml(label)}"></span>
+        </div>
+      </button>
+    `;
+  }).join('');
+}
+
+function renderCurrent() {
+  const product = currentProduct();
+  if (!product) {
+    els.currentCode.textContent = '-';
+    els.currentName.textContent = 'No hay productos cargados.';
+    els.productStatus.textContent = 'Sin productos';
+    els.productStatus.className = 'status';
+    return;
+  }
+
+  const status = statusFor(product.codigo);
+  els.currentCode.textContent = product.codigo;
+  els.currentName.textContent = product.nombre;
+  els.productStatus.textContent = status === 'done' ? 'Con precio' : status === 'skipped' ? 'Saltado' : 'Pendiente';
+  els.productStatus.className = `status ${status === 'done' ? 'ok' : status === 'skipped' ? 'skip' : 'warn'}`;
+  els.skipButton.textContent = isSkipped(product.codigo) ? 'Quitar salto' : 'Saltar producto';
+}
+
+function renderRanges() {
+  const product = currentProduct();
+  const ranges = product ? rangesFor(product.codigo) : [];
+  if (!ranges.length) {
+    els.rangesWrap.innerHTML = '<div class="empty">Aun no hay rangos para este producto.</div>';
+    return;
+  }
+
+  els.rangesWrap.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Desde cantidad</th>
+          <th>Precio unitario</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        ${ranges.map((range) => `
+          <tr>
+            <td>${escapeHtml(range.min_qty)}</td>
+            <td>${escapeHtml(range.precio)}</td>
+            <td class="actions"><button class="btn-ghost" type="button" data-remove="${escapeHtml(range.min_qty)}">Quitar</button></td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function render() {
+  renderSummary();
+  renderProductList();
+  renderCurrent();
+  renderRanges();
+}
+
+async function init() {
+  try {
+    await loadProducts();
+    loadState();
+    render();
+    els.saveStatus.textContent = 'Guardado';
+    els.saveStatus.className = 'status ok';
+  } catch (error) {
+    els.currentName.textContent = error.message;
+    els.saveStatus.textContent = 'Error';
+    els.saveStatus.className = 'status warn';
+  }
+}
+
+els.productList.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-code]');
+  if (!button) return;
+  selectCode(button.dataset.code);
+});
+els.searchInput.addEventListener('input', renderProductList);
+els.clearSearchButton.addEventListener('click', () => {
+  els.searchInput.value = '';
+  renderProductList();
+});
+els.pendingButton.addEventListener('click', nextPending);
+els.copyCodeButton.addEventListener('click', async () => {
+  const product = currentProduct();
+  if (!product) return;
+  await navigator.clipboard.writeText(product.codigo);
+});
+els.skipButton.addEventListener('click', toggleSkip);
+els.clearRangesButton.addEventListener('click', clearRanges);
+els.quickBaseButton.addEventListener('click', () => {
+  els.qtyInput.value = '1';
+  els.priceInput.focus();
+});
+els.rangeForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  addRange(els.qtyInput.value, els.priceInput.value);
+});
+els.doneNextButton.addEventListener('click', nextPending);
+els.rangesWrap.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-remove]');
+  if (!button) return;
+  removeRange(button.dataset.remove);
+});
+els.importButton.addEventListener('click', () => els.fileInput.click());
+els.fileInput.addEventListener('change', (event) => importProgress(event.target.files[0]));
+els.exportButton.addEventListener('click', openPreview);
+els.closePreviewButton.addEventListener('click', closePreview);
+els.copyCsvButton.addEventListener('click', copyCsv);
+els.downloadButton.addEventListener('click', downloadCsv);
+els.previewModal.addEventListener('click', (event) => {
+  if (event.target === els.previewModal) closePreview();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closePreview();
+  if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+    event.preventDefault();
+    els.qtyInput.focus();
+  }
+});
+
+init();
+</script>
+</body>
+</html>
