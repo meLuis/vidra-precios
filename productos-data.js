@@ -385,7 +385,7 @@ window.VIDRA_PRODUCTS = [
   },
   {
     "codigo": "5096",
-    "nombre": "PLACA PETRI DE PLASTICO SIN DIVISIONES"
+    "nombre": "PLACA PETRI DE PLASTICO 90*15"
   },
   {
     "codigo": "5097",
@@ -557,7 +557,7 @@ window.VIDRA_PRODUCTS = [
   },
   {
     "codigo": "5139",
-    "nombre": "PAPEL FILTRO INTERMEDIO X PLIEGO 50*50"
+    "nombre": "PAPEL FILTRO RAPIDO X PLIEGO 50*50"
   },
   {
     "codigo": "5140",
@@ -729,7 +729,7 @@ window.VIDRA_PRODUCTS = [
   },
   {
     "codigo": "5182",
-    "nombre": "TAPA ESPRAY PLASTICO BLANCO N28 C/SOBRE TAPA ALTA"
+    "nombre": "STAPA ESPRAY PLASTICO BLANCO N28 C/SOBRE TAPA ALTA"
   },
   {
     "codigo": "5183",
@@ -901,7 +901,7 @@ window.VIDRA_PRODUCTS = [
   },
   {
     "codigo": "5225",
-    "nombre": "PLACA PETRI VIDRIO 90*20"
+    "nombre": "PLACA PETRI VIDRIO 90*15"
   },
   {
     "codigo": "5226",
@@ -1321,7 +1321,7 @@ window.VIDRA_PRODUCTS = [
   },
   {
     "codigo": "5330",
-    "nombre": "BOMBA PARA PIPETA"
+    "nombre": "PROPIPETA DE LABORATORIO 3 SALIDAS"
   },
   {
     "codigo": "5331",
@@ -1329,7 +1329,7 @@ window.VIDRA_PRODUCTS = [
   },
   {
     "codigo": "5332",
-    "nombre": "Hisopos *100und"
+    "nombre": "isopos *100und"
   },
   {
     "codigo": "5333",
@@ -1337,7 +1337,7 @@ window.VIDRA_PRODUCTS = [
   },
   {
     "codigo": "5334",
-    "nombre": "BOTELLA PET TRANSPARENTE 500ML B28 SIN TAPA"
+    "nombre": "BOTELLA PET TRANSPARENTE 500ML B28 C/TAPA"
   },
   {
     "codigo": "5335",
@@ -1533,7 +1533,7 @@ window.VIDRA_PRODUCTS = [
   },
   {
     "codigo": "5383",
-    "nombre": "PROBETA DE PLASTICO GRADUADA PROBETA DE PLASTICO GRADUADA 500 ML"
+    "nombre": "PROBETA DE PLASTICO GRADUADA 500 ML"
   },
   {
     "codigo": "5384",
@@ -1701,7 +1701,7 @@ window.VIDRA_PRODUCTS = [
   },
   {
     "codigo": "5425",
-    "nombre": "CREMERO CON CINTILLO 100ML"
+    "nombre": "POTE CREMERO DOBLE FONDO C/ CINTILLO PLATEADO 100GR C/TAPA Y LAINA"
   },
   {
     "codigo": "5426",
@@ -2188,6 +2188,14 @@ window.VIDRA_PRODUCTS = [
     "nombre": "FRASCO VIDRIO TRANSPARENTE CUADRADO 50ML C/TAPA Y CHUPON DORADO N18"
   },
   {
+    "codigo": "5547",
+    "nombre": "BULLET BLANCO 60ML BOSTON SIN TAPA"
+  },
+  {
+    "codigo": "5548",
+    "nombre": "TUBO DE ENSAYO 18MM*180MM"
+  },
+  {
     "codigo": "5549",
     "nombre": "GOTERO VIDRIO AMBAR 100ML TAPA METALIZADA DORADA Y CHUPON"
   },
@@ -2400,47 +2408,331 @@ window.VIDRA_PRODUCTS = [
     "nombre": "FRASCO PET AMBAR 60ML CON TAPA MINIGATILLO B28"
   },
   {
-    "codigo": "Con un volumen intermedio",
-    "nombre": "este formato de 20 ml está diseñado para tratamientos continuos o de uso diario prolongado. Es la opción ideal para lanzar líneas de productos que prometen resultados a mediano plazo (como fortalecedores intensivos). Aunque sigue siendo cómodo para trasladar en bolsos medianos"
+    "codigo": "5602",
+    "nombre": "PIPETA SEREOLOGICA GRADUADA VIDRIO 2ML"
   },
   {
-    "codigo": "El formato de 30 ml es el estándar profesional por excelencia para un tratamiento completo y duradero. Aunque por sus dimensiones sigue siendo una presentación de bolsillo para llevar de forma individual",
-    "nombre": "deja de ser práctico para un neceser de maquillaje pequeño y se convierte en el protagonista ideal para el tocador o la mesa de manicura. Es perfecto para profesionales que buscan un envase liviano y rendidor."
+    "codigo": "5603",
+    "nombre": "PIPETA SEREOLOGICA GRADUADA VIDRIO 3ML"
   },
   {
-    "codigo": "Esta presentación de 15 ml es perfecta como producto de venta final para tus clientes",
-    "nombre": "ofreciéndoles una cantidad generosa para su rutina de cuidado en casa. Por su tamaño estilizado"
+    "codigo": "5604",
+    "nombre": "SOLO TAPA GOTERO INTERNO Y TAPON N18"
   },
   {
-    "codigo": "Este envase es perfecto para aceites fortalecedores de uñas",
-    "nombre": "aceites para cutículas"
+    "codigo": "5605",
+    "nombre": "MATRAZ CON PICO KITAZATO DE VIDRIO 500ML"
   },
   {
-    "codigo": "Este formato es práctico para salones de belleza",
-    "nombre": "manicuristas"
+    "codigo": "5606",
+    "nombre": "TUBO COLAPSIBLE 100ML BLANCO C/TAPA"
   },
   {
-    "codigo": "Este tamaño intermedio es excelente para salones de belleza",
-    "nombre": "manicuristas profesionales y emprendimientos de cosmética natural que buscan mayor durabilidad en su mesa de trabajo sin perder la comodidad de un envase fácil de manipular. Gracias a su excelente capacidad"
+    "codigo": "5607",
+    "nombre": "TUBO PARA BRILLO LABIAL 10ML GLOSS"
   },
   {
-    "codigo": "Este tamaño mini de 2 ml es la herramienta perfecta para perfumerías",
-    "nombre": "marcas cosméticas y emprendimientos que buscan distribuir muestras profesionales o lanzar nuevas fragancias. Al ser ultra compacto"
+    "codigo": "5608",
+    "nombre": "CRISOL 25ML"
   },
   {
-    "codigo": "Opción perfecta para barberías de alta demanda",
-    "nombre": "centros de podología"
+    "codigo": "5609",
+    "nombre": "FRASCO VIDRIO TRANSPARENTE 100ML TAPA SPRAY METALIZADA"
   },
   {
-    "codigo": "Perfecto para emprendimientos de cosmética natural",
-    "nombre": "spas y líneas de bienestar para el hogar. Ofrece un excelente rendimiento para productos de uso diario sin resultar pesado o incómodo al manipular. Es la presentación comercial ideal para venta al público"
+    "codigo": "5610",
+    "nombre": "FRASCO LAVAVAJILLA PET 500ML S/TAPA"
   },
   {
-    "codigo": "Por su tamaño",
-    "nombre": "sigue siendo un envase compacto y fácil de transportar"
+    "codigo": "5611",
+    "nombre": "FRASCO PET TRANSPARENTE GATILLO 650ML MOD IP S/TAPA B28"
   },
   {
-    "codigo": "Tamaño ideal para barberías",
-    "nombre": "centros de podología"
+    "codigo": "5612",
+    "nombre": "PET JABONERA TRANSPARENTE 28GR 400ML S/TAPA B28"
+  },
+  {
+    "codigo": "5613",
+    "nombre": "SOLO TRIGGER MINI GATILLO BLANCO B24"
+  },
+  {
+    "codigo": "5614",
+    "nombre": "BURETA DE VIDRIO C/LLAVE TEFLON 50ML"
+  },
+  {
+    "codigo": "5615",
+    "nombre": "CUCHARA DE POLIETILENO PARA STEVIA"
+  },
+  {
+    "codigo": "5616",
+    "nombre": "TUBO DE ENSAYO T/ROSCA 20*125 PYREX"
+  },
+  {
+    "codigo": "5617",
+    "nombre": "PIPETA SEREOLOGICA 1ML - BOECO AZUL"
+  },
+  {
+    "codigo": "5618",
+    "nombre": "FRASCO PET AMBAR 250ML C/TAPA DISPENSADORA N24"
+  },
+  {
+    "codigo": "5619",
+    "nombre": "TAPA DISPENSADORA PLASTICO B24"
+  },
+  {
+    "codigo": "5620",
+    "nombre": "bolsa ziploc 8*10"
+  },
+  {
+    "codigo": "5621",
+    "nombre": "KIT DE DETERMINACION DE PH Y CLORO-PRECISSO"
+  },
+  {
+    "codigo": "5622",
+    "nombre": "TERMOHIGROMETRO DIGITAL 1M"
+  },
+  {
+    "codigo": "5623",
+    "nombre": "FRASCO PET COLORES CILINDRICO 120ML T/DISPENSADOR B20"
+  },
+  {
+    "codigo": "5624",
+    "nombre": "VASO GRADUADO DE POLIPROPILENO 50ML"
+  },
+  {
+    "codigo": "5625",
+    "nombre": "RACK PARA PUNTERAS DE 1000 UL AZUL - 100 HOYOS"
+  },
+  {
+    "codigo": "5626",
+    "nombre": "PINZA PARA CRISOL DE 30CM"
+  },
+  {
+    "codigo": "5627",
+    "nombre": "FRASCO PET AMBAR 250 C/TAPA PRESS N24"
+  },
+  {
+    "codigo": "5628",
+    "nombre": "FRASCO ESPARRAGUERO 580MLC/6TAPA METALICA N70"
+  },
+  {
+    "codigo": "5629",
+    "nombre": "TAPA PLASTICO NEGRO N18"
+  },
+  {
+    "codigo": "5630",
+    "nombre": "TAPON PLASTICO N18"
+  },
+  {
+    "codigo": "5631",
+    "nombre": "SOLO TAPA SPRAY N20 BLANCO"
+  },
+  {
+    "codigo": "5632",
+    "nombre": "TUBO DE ENSAYO ACRILICO (BOX DE 250)"
+  },
+  {
+    "codigo": "5633",
+    "nombre": "FRASCO VIDRIO AMBAR IMPORTADO 60ML C/TAPA SPRAY B28"
+  },
+  {
+    "codigo": "5634",
+    "nombre": "gotero vidrio verde 100ml"
+  },
+  {
+    "codigo": "5635",
+    "nombre": "FRASCO GOTERO VIDRIO AZUL 100ML TAPA METALIZADA PLATEADA Y CHUPON"
+  },
+  {
+    "codigo": "5636",
+    "nombre": "FRASCO GOTERO VIDRIO VERDE 100ML TAPA METALIZADA DORADA Y CHUPON"
+  },
+  {
+    "codigo": "5637",
+    "nombre": "FRASCO GOTERO VIDRIO NEGRO 30ML TAPA METALIZADA DORADA Y CHUPON N18"
+  },
+  {
+    "codigo": "5638",
+    "nombre": "ENVASE COLAPSIBLE BLANCO 30ML BOCA ANCHA"
+  },
+  {
+    "codigo": "5639",
+    "nombre": "ENVASE COLAPSIBLE NEGR0 60ML"
+  },
+  {
+    "codigo": "5640",
+    "nombre": "FRASCO BULLET PET AMBAR 30ML B20"
+  },
+  {
+    "codigo": "5641",
+    "nombre": "FRASCO BULLET PET AMBAR 60ML B20"
+  },
+  {
+    "codigo": "5642",
+    "nombre": "ENVASE COLAPSIBLE BLANCO 60ML BOCA ANCHA"
+  },
+  {
+    "codigo": "5643",
+    "nombre": "POTE AIRLESS 30ML BLANCO C/ANILLO PLATEADO"
+  },
+  {
+    "codigo": "5644",
+    "nombre": "POTE CREMERO DOBLE FONDO C/ CINTILLO PLATEADO 50GR C/TAPA Y LAINA"
+  },
+  {
+    "codigo": "5645",
+    "nombre": "FRASCO GOTERO INTERNO VIDRIO AMBAR 20ML B/18 C/TAPA P"
+  },
+  {
+    "codigo": "5646",
+    "nombre": "FRASCO VIDRIO AMBAR IMPORTADO 250ML TAPA MINI TRIGGER"
+  },
+  {
+    "codigo": "5647",
+    "nombre": "FRASCO VIDRIO AMBAR IMPORTADO 250ML TAPA FLIP TOP N28"
+  },
+  {
+    "codigo": "5648",
+    "nombre": "FRASCO VIDRIO AMBAR IMPORTADO 250ML TAPA DISPENSADOR"
+  },
+  {
+    "codigo": "5649",
+    "nombre": "FRASCO VIDRIO AMBAR IMPORTADO 250ML TAPA GATILLO"
+  },
+  {
+    "codigo": "5650",
+    "nombre": "FRASCO BOCA ANCHA TAPA AZUL 2L"
+  },
+  {
+    "codigo": "5651",
+    "nombre": "MINI GATILLO NEGRO B/24"
+  },
+  {
+    "codigo": "5652",
+    "nombre": "CILINDRO PET TRANSPARENTE B/24 250ml"
+  },
+  {
+    "codigo": "5653",
+    "nombre": "TUBO CONICO 30ML"
+  },
+  {
+    "codigo": "5654",
+    "nombre": "TUBO VIDRIO PARA BRILLO LABIAL GLOSS 10ML"
+  },
+  {
+    "codigo": "5660",
+    "nombre": "BOLSAS ZIPLOC 3*3 (BLS100)"
+  },
+  {
+    "codigo": "5661",
+    "nombre": "MANGA TERMOENCOGIBLE #4"
+  },
+  {
+    "codigo": "5662",
+    "nombre": "MANGA TERMOENCOGIBLE #4.5"
+  },
+  {
+    "codigo": "5663",
+    "nombre": "MANGA TERMOENCOGIBLE #6"
+  },
+  {
+    "codigo": "5664",
+    "nombre": "*CODIGO LIBRE*"
+  },
+  {
+    "codigo": "5665",
+    "nombre": "MANGA TERMOENCOGIBLE #7"
+  },
+  {
+    "codigo": "5666",
+    "nombre": "MANGA TERMOENCOGIBLE #7.5"
+  },
+  {
+    "codigo": "5667",
+    "nombre": "MANGA TERMOENCOGIBLE #8"
+  },
+  {
+    "codigo": "5668",
+    "nombre": "MANGA TERMOENCOGIBLE #9"
+  },
+  {
+    "codigo": "5669",
+    "nombre": "MANGA TERMOENCOGIBLE #10.5"
+  },
+  {
+    "codigo": "5670",
+    "nombre": "MANGA TERMOENCOGIBLE #11"
+  },
+  {
+    "codigo": "5671",
+    "nombre": "MANGA TERMOENCOGIBLE #12"
+  },
+  {
+    "codigo": "5672",
+    "nombre": "MANGA TERMOENCOGIBLE #14.5"
+  },
+  {
+    "codigo": "5673",
+    "nombre": "MANGA TERMOENCOGIBLE #17"
+  },
+  {
+    "codigo": "5674",
+    "nombre": "MANGA TERMOENCOGIBLE #18"
+  },
+  {
+    "codigo": "5675",
+    "nombre": "MEDIDOR DE PH DE SUELOS Y ALIMENTOS YY1030"
+  },
+  {
+    "codigo": "5676",
+    "nombre": "BALON FONDO REDONDO DE 500ML"
+  },
+  {
+    "codigo": "5677",
+    "nombre": "BOLSAS ZIPLOC 3*6* (BLS100)"
+  },
+  {
+    "codigo": "5678",
+    "nombre": "BOLSAS ZIPLOC 3*8* (BLS100)"
+  },
+  {
+    "codigo": "5679",
+    "nombre": "BOLSAS ZIPLOC 4*5* (BLS100)"
+  },
+  {
+    "codigo": "5680",
+    "nombre": "BOLSAS ZIPLOC 5*5* (BLS100)"
+  },
+  {
+    "codigo": "5681",
+    "nombre": "BOLSAS ZIPLOC 6*6* (BLS100)"
+  },
+  {
+    "codigo": "5682",
+    "nombre": "CAJA DE TECNOPOR #563"
+  },
+  {
+    "codigo": "5683",
+    "nombre": "MANGA TERMOENCOGIBLE #18.5 KGM"
+  },
+  {
+    "codigo": "5684",
+    "nombre": "PET TRANSPARENTE 1L MR MUSCULO"
+  },
+  {
+    "codigo": "5685",
+    "nombre": "TUBO DE ENSAYO 16*150 - PYREX (box250)"
+  },
+  {
+    "codigo": "5686",
+    "nombre": "TAPA DISPENSADOR METALIZADO B28"
+  },
+  {
+    "codigo": "5687",
+    "nombre": "FRASCO GOTERO VIDRIO AZUL 10ML TAPA METALIZADA Y CHUPON"
+  },
+  {
+    "codigo": "6514",
+    "nombre": "GOTERO VIDRIO AMBAR 20ML TAPA METALIZADA DORADA Y CHUPON"
   }
 ];

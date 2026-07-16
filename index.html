@@ -62,21 +62,9 @@
     padding: 20px;
   }
 
-  .notice {
-    border: 1px solid #9bd8d1;
-    background: #e9fbf8;
-    color: #0d5f59;
-    border-radius: var(--radius);
-    padding: 12px 14px;
-    margin-bottom: 16px;
-    line-height: 1.45;
-  }
-
-  .notice strong { display: block; margin-bottom: 2px; }
-
   .summary {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 10px;
     margin-bottom: 16px;
   }
@@ -238,6 +226,38 @@
   }
   .dot.done { background: var(--ok); }
   .dot.skipped { background: var(--skip); }
+  .dot.buy { background: #eab308; }
+
+  .tag-buy {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    border-radius: 999px;
+    padding: 2px 8px;
+    background: var(--warn-bg);
+    border: 1px solid #f0d489;
+    color: var(--warn);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  .btn-buy {
+    background: transparent;
+    border: 1px dashed var(--line-strong);
+    color: var(--muted);
+    font-weight: 650;
+  }
+  .btn-buy:hover { border-color: #f0d489; color: var(--warn); }
+  .btn-buy.active {
+    background: var(--warn-bg);
+    border: 1px solid #f0d489;
+    color: var(--warn);
+    font-weight: 800;
+  }
 
   .current-product {
     display: grid;
@@ -323,6 +343,32 @@
     line-height: 1.5;
   }
 
+  .range-tip {
+    position: fixed;
+    z-index: 30;
+    min-width: 150px;
+    max-width: 240px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 12px;
+    line-height: 1.6;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .25);
+    pointer-events: none;
+  }
+  .range-tip div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    white-space: nowrap;
+  }
+  .range-tip span { opacity: .7; }
+  .range-tip strong {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
   .hidden { display: none !important; }
 
   @media (max-width: 860px) {
@@ -350,12 +396,6 @@
 </header>
 
 <main class="container">
-  <div class="notice">
-    <strong>Instrucciones</strong>
-    Haz click en un producto, escribe la cantidad mínima y el precio unitario, presiona Agregar y continúa.
-    Si no sabes el precio, usa Saltar. Al final descarga el CSV.
-  </div>
-
   <div class="summary" id="summary"></div>
 
   <div class="layout">
@@ -368,6 +408,16 @@
         <label>
           Buscar
           <input id="searchInput" type="search" placeholder="Código o nombre" autocomplete="off" />
+        </label>
+        <label>
+          Etiqueta
+          <select id="filterSelect">
+            <option value="">Todas</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="completado">Completado</option>
+            <option value="comprar">Comprar</option>
+            <option value="faltante">Faltante</option>
+          </select>
         </label>
         <div class="row">
           <button class="btn-secondary btn-full" id="pendingButton" type="button">Siguiente pendiente</button>
@@ -390,7 +440,8 @@
           </div>
           <div class="row wrap">
             <button class="btn-secondary" id="copyCodeButton" type="button">Copiar código</button>
-            <button class="btn-secondary" id="skipButton" type="button">Saltar producto</button>
+            <button class="btn-secondary hidden" id="skipButton" type="button">Quitar faltante</button>
+            <button class="btn-buy" id="buyButton" type="button" title="Marca este producto para acordarte de comprarlo y así conocer su costo real antes de fijar el precio de venta. Atajo: tecla C.">Falta comprar</button>
             <button class="btn-danger" id="clearRangesButton" type="button">Borrar rangos</button>
           </div>
         </div>
@@ -419,7 +470,10 @@
       <div class="panel">
         <div class="panel-head">
           <h2>Rangos de este código</h2>
-          <button class="btn-primary" id="doneNextButton" type="button">Guardar y siguiente</button>
+          <div class="row">
+            <button class="btn-secondary" id="nextOnlyButton" type="button" title="Pasa al siguiente dejando este producto en gris (faltante): falta completarlo, pero no hace falta comprarlo.">Siguiente</button>
+            <button class="btn-primary" id="doneNextButton" type="button">Completado y siguiente</button>
+          </div>
         </div>
         <div id="rangesWrap"></div>
       </div>
@@ -444,6 +498,8 @@
   </div>
 </div>
 
+<div class="range-tip" id="rangeTip" hidden></div>
+
 <script src="productos-data.js"></script>
 <script>
 const PRODUCT_CSV_URL = 'productos.csv';
@@ -454,6 +510,7 @@ let products = [];
 let state = {
   selectedCode: '',
   skipped: {},
+  needsBuy: {},
   rangesByCode: {},
 };
 let saveTimer = null;
@@ -462,6 +519,8 @@ const els = {
   summary: document.getElementById('summary'),
   productList: document.getElementById('productList'),
   searchInput: document.getElementById('searchInput'),
+  filterSelect: document.getElementById('filterSelect'),
+  nextOnlyButton: document.getElementById('nextOnlyButton'),
   clearSearchButton: document.getElementById('clearSearchButton'),
   pendingButton: document.getElementById('pendingButton'),
   saveStatus: document.getElementById('saveStatus'),
@@ -471,6 +530,7 @@ const els = {
   copyCodeButton: document.getElementById('copyCodeButton'),
   skipButton: document.getElementById('skipButton'),
   clearRangesButton: document.getElementById('clearRangesButton'),
+  buyButton: document.getElementById('buyButton'),
   quickBaseButton: document.getElementById('quickBaseButton'),
   rangeForm: document.getElementById('rangeForm'),
   qtyInput: document.getElementById('qtyInput'),
@@ -486,7 +546,43 @@ const els = {
   closePreviewButton: document.getElementById('closePreviewButton'),
   copyCsvButton: document.getElementById('copyCsvButton'),
   downloadButton: document.getElementById('downloadButton'),
+  rangeTip: document.getElementById('rangeTip'),
 };
+
+let tipCode = null;
+let editingQty = null;
+
+function hideRangeTip() {
+  tipCode = null;
+  els.rangeTip.hidden = true;
+}
+
+function showRangeTip(button) {
+  const code = button.dataset.code;
+  const ranges = (state.rangesByCode[code] || [])
+    .filter((range) => normalizeQty(range.min_qty) && normalizePrice(range.precio));
+  if (!ranges.length) {
+    hideRangeTip();
+    return;
+  }
+  if (tipCode !== code) {
+    els.rangeTip.innerHTML = ranges
+      .map((range) => `<div><span>Desde ${escapeHtml(range.min_qty)}</span><strong>S/ ${escapeHtml(range.precio)}</strong></div>`)
+      .join('');
+    tipCode = code;
+  }
+  els.rangeTip.hidden = false;
+  const rect = button.getBoundingClientRect();
+  const tip = els.rangeTip.getBoundingClientRect();
+  let left = rect.right + 10;
+  if (left + tip.width > window.innerWidth - 8) {
+    left = Math.max(8, rect.right - tip.width - 12);
+  }
+  let top = rect.top + (rect.height - tip.height) / 2;
+  top = Math.min(Math.max(8, top), window.innerHeight - tip.height - 8);
+  els.rangeTip.style.left = `${left}px`;
+  els.rangeTip.style.top = `${top}px`;
+}
 
 function normalizeCode(value) {
   return String(value ?? '').trim().replace(/^0+(?=\d)/, '');
@@ -594,10 +690,11 @@ function loadState() {
     state = {
       selectedCode: normalizeCode(saved.selectedCode) || '',
       skipped: saved.skipped && typeof saved.skipped === 'object' ? saved.skipped : {},
+      needsBuy: saved.needsBuy && typeof saved.needsBuy === 'object' ? saved.needsBuy : {},
       rangesByCode: saved.rangesByCode && typeof saved.rangesByCode === 'object' ? saved.rangesByCode : {},
     };
   } catch {
-    state = { selectedCode: '', skipped: {}, rangesByCode: {} };
+    state = { selectedCode: '', skipped: {}, needsBuy: {}, rangesByCode: {} };
   }
   if (!state.selectedCode || !products.some((product) => product.codigo === state.selectedCode)) {
     state.selectedCode = products[0]?.codigo || '';
@@ -632,14 +729,16 @@ function isSkipped(code) {
   return Boolean(state.skipped[code]);
 }
 
-function statusFor(code) {
-  if (isDone(code)) return 'done';
-  if (isSkipped(code)) return 'skipped';
-  return 'pending';
+function etiquetaFor(code) {
+  if (needsBuy(code)) return 'comprar';
+  if (isDone(code)) return 'completado';
+  if (isSkipped(code)) return 'faltante';
+  return 'pendiente';
 }
 
 function selectCode(code) {
   state.selectedCode = code;
+  editingQty = null;
   render();
   scheduleSave();
 }
@@ -647,8 +746,17 @@ function selectCode(code) {
 function nextPending() {
   const startIndex = Math.max(0, products.findIndex((product) => product.codigo === state.selectedCode));
   const ordered = [...products.slice(startIndex + 1), ...products.slice(0, startIndex + 1)];
-  const next = ordered.find((product) => statusFor(product.codigo) === 'pending');
+  const next = ordered.find((product) => etiquetaFor(product.codigo) === 'pendiente');
   if (next) selectCode(next.codigo);
+}
+
+function markFaltanteNext() {
+  const product = currentProduct();
+  if (!product) return;
+  if (!isDone(product.codigo)) state.skipped[product.codigo] = true;
+  render();
+  scheduleSave();
+  nextPending();
 }
 
 function addRange(qty, price) {
@@ -689,6 +797,60 @@ function removeRange(minQty) {
   const product = currentProduct();
   if (!product) return;
   state.rangesByCode[product.codigo] = rangesFor(product.codigo).filter((range) => range.min_qty !== minQty);
+  if (editingQty === minQty) editingQty = null;
+  render();
+  scheduleSave();
+}
+
+function startEdit(minQty) {
+  editingQty = minQty;
+  render();
+  const priceEl = document.getElementById('editPrice');
+  if (priceEl) {
+    priceEl.focus();
+    priceEl.select();
+  }
+}
+
+function cancelEdit() {
+  editingQty = null;
+  render();
+}
+
+function saveEdit(originalQty) {
+  const product = currentProduct();
+  if (!product) return;
+  const qtyEl = document.getElementById('editQty');
+  const priceEl = document.getElementById('editPrice');
+  const minQty = normalizeQty(qtyEl?.value);
+  const precio = normalizePrice(priceEl?.value);
+  if (!minQty) {
+    alert('La cantidad minima debe ser mayor o igual a 1.');
+    qtyEl?.focus();
+    return;
+  }
+  if (!precio) {
+    alert('El precio debe ser mayor a 0.');
+    priceEl?.focus();
+    return;
+  }
+
+  const ranges = rangesFor(product.codigo);
+  const row = ranges.find((range) => range.min_qty === originalQty);
+  if (!row) {
+    editingQty = null;
+    render();
+    return;
+  }
+  // si la nueva cantidad coincide con otra fila, esa fila se reemplaza
+  if (minQty !== originalQty) {
+    const duplicateIndex = ranges.findIndex((range) => range.min_qty === minQty);
+    if (duplicateIndex !== -1) ranges.splice(duplicateIndex, 1);
+  }
+  row.min_qty = minQty;
+  row.precio = precio;
+  ranges.sort((a, b) => Number(a.min_qty) - Number(b.min_qty));
+  editingQty = null;
   render();
   scheduleSave();
 }
@@ -698,18 +860,30 @@ function clearRanges() {
   if (!product || !rangesFor(product.codigo).length) return;
   if (!confirm(`¿Borrar los rangos de ${product.codigo}?`)) return;
   state.rangesByCode[product.codigo] = [];
+  editingQty = null;
   render();
   scheduleSave();
 }
 
-function toggleSkip() {
+function needsBuy(code) {
+  return Boolean(state.needsBuy[code]);
+}
+
+function toggleBuy() {
   const product = currentProduct();
   if (!product) return;
-  if (isSkipped(product.codigo)) delete state.skipped[product.codigo];
-  else state.skipped[product.codigo] = true;
+  if (needsBuy(product.codigo)) delete state.needsBuy[product.codigo];
+  else state.needsBuy[product.codigo] = true;
   render();
   scheduleSave();
-  if (isSkipped(product.codigo)) nextPending();
+}
+
+function quitarFaltante() {
+  const product = currentProduct();
+  if (!product) return;
+  delete state.skipped[product.codigo];
+  render();
+  scheduleSave();
 }
 
 function exportRows() {
@@ -802,24 +976,29 @@ function importProgress(file) {
 }
 
 function renderSummary() {
-  const done = products.filter((product) => isDone(product.codigo)).length;
-  const skipped = products.filter((product) => isSkipped(product.codigo) && !isDone(product.codigo)).length;
-  const pending = Math.max(0, products.length - done - skipped);
+  const counts = { completado: 0, comprar: 0, faltante: 0, pendiente: 0 };
+  for (const product of products) counts[etiquetaFor(product.codigo)] += 1;
   const ranges = exportRows().length;
   els.summary.innerHTML = `
     <div class="metric"><strong>${products.length}</strong><span>productos cargados</span></div>
-    <div class="metric"><strong>${done}</strong><span>con precio</span></div>
-    <div class="metric"><strong>${pending}</strong><span>pendientes</span></div>
+    <div class="metric"><strong>${counts.completado}</strong><span>completados</span></div>
+    <div class="metric"><strong>${counts.pendiente}</strong><span>pendientes</span></div>
     <div class="metric"><strong>${ranges}</strong><span>rangos para CSV</span></div>
+    ${counts.faltante ? `<div class="metric"><strong style="color: var(--skip)">${counts.faltante}</strong><span>faltantes</span></div>` : ''}
+    ${counts.comprar ? `<div class="metric"><strong style="color: var(--warn)">${counts.comprar}</strong><span>por comprar</span></div>` : ''}
   `;
 }
 
 function renderProductList() {
   const query = els.searchInput.value.trim().toLowerCase();
+  const filter = els.filterSelect.value;
   const filtered = products.filter((product) => {
+    if (filter && etiquetaFor(product.codigo) !== filter) return false;
     if (!query) return true;
     return `${product.codigo} ${product.nombre}`.toLowerCase().includes(query);
   });
+
+  hideRangeTip();
 
   if (!filtered.length) {
     els.productList.innerHTML = '<div class="empty">Sin resultados.</div>';
@@ -827,9 +1006,10 @@ function renderProductList() {
   }
 
   els.productList.innerHTML = filtered.map((product) => {
-    const status = statusFor(product.codigo);
+    const etiqueta = etiquetaFor(product.codigo);
     const rangeCount = rangesFor(product.codigo).length;
-    const label = status === 'done' ? `${rangeCount} rango${rangeCount === 1 ? '' : 's'}` : status === 'skipped' ? 'saltado' : 'pendiente';
+    const dotClass = etiqueta === 'comprar' ? 'buy' : etiqueta === 'completado' ? 'done' : etiqueta === 'faltante' ? 'skipped' : '';
+    const label = etiqueta === 'completado' ? `${rangeCount} rango${rangeCount === 1 ? '' : 's'}` : etiqueta === 'comprar' ? 'por comprar' : etiqueta;
     return `
       <button class="product-item ${product.codigo === state.selectedCode ? 'active' : ''}" type="button" data-code="${escapeHtml(product.codigo)}">
         <div class="product-title">
@@ -837,7 +1017,8 @@ function renderProductList() {
             <div class="product-code">${escapeHtml(product.codigo)}</div>
             <div class="product-name">${escapeHtml(product.nombre)}</div>
           </div>
-          <span class="dot ${status === 'done' ? 'done' : status === 'skipped' ? 'skipped' : ''}" title="${escapeHtml(label)}"></span>
+          ${etiqueta === 'comprar' ? '<span class="tag-buy">comprar</span>' : ''}
+          <span class="dot ${dotClass}" title="${escapeHtml(label)}"></span>
         </div>
       </button>
     `;
@@ -854,12 +1035,20 @@ function renderCurrent() {
     return;
   }
 
-  const status = statusFor(product.codigo);
+  const etiqueta = etiquetaFor(product.codigo);
   els.currentCode.textContent = product.codigo;
   els.currentName.textContent = product.nombre;
-  els.productStatus.textContent = status === 'done' ? 'Con precio' : status === 'skipped' ? 'Saltado' : 'Pendiente';
-  els.productStatus.className = `status ${status === 'done' ? 'ok' : status === 'skipped' ? 'skip' : 'warn'}`;
-  els.skipButton.textContent = isSkipped(product.codigo) ? 'Quitar salto' : 'Saltar producto';
+  const chip = {
+    comprar: ['Por comprar', 'warn'],
+    completado: ['Completado', 'ok'],
+    faltante: ['Faltante', 'skip'],
+    pendiente: ['Pendiente', ''],
+  }[etiqueta];
+  els.productStatus.textContent = chip[0];
+  els.productStatus.className = `status ${chip[1]}`;
+  els.skipButton.classList.toggle('hidden', !(isSkipped(product.codigo) && !isDone(product.codigo)));
+  els.buyButton.classList.toggle('active', needsBuy(product.codigo));
+  els.buyButton.textContent = needsBuy(product.codigo) ? 'Falta comprar ✓' : 'Falta comprar';
 }
 
 function renderRanges() {
@@ -880,13 +1069,30 @@ function renderRanges() {
         </tr>
       </thead>
       <tbody>
-        ${ranges.map((range) => `
-          <tr>
-            <td>${escapeHtml(range.min_qty)}</td>
-            <td>${escapeHtml(range.precio)}</td>
-            <td class="actions"><button class="btn-ghost" type="button" data-remove="${escapeHtml(range.min_qty)}">Quitar</button></td>
-          </tr>
-        `).join('')}
+        ${ranges.map((range) => {
+          if (range.min_qty === editingQty) {
+            return `
+              <tr>
+                <td><input class="mono" id="editQty" type="number" min="1" step="1" inputmode="numeric" value="${escapeHtml(range.min_qty)}" /></td>
+                <td><input class="mono" id="editPrice" type="number" min="0.01" step="0.01" inputmode="decimal" value="${escapeHtml(range.precio)}" /></td>
+                <td class="actions">
+                  <button class="btn-primary" type="button" data-save="${escapeHtml(range.min_qty)}">Guardar</button>
+                  <button class="btn-ghost" type="button" data-cancel="1">Cancelar</button>
+                </td>
+              </tr>
+            `;
+          }
+          return `
+            <tr>
+              <td>${escapeHtml(range.min_qty)}</td>
+              <td>${escapeHtml(range.precio)}</td>
+              <td class="actions">
+                <button class="btn-ghost" type="button" data-edit="${escapeHtml(range.min_qty)}">Editar</button>
+                <button class="btn-ghost" type="button" data-remove="${escapeHtml(range.min_qty)}">Quitar</button>
+              </td>
+            </tr>
+          `;
+        }).join('')}
       </tbody>
     </table>
   `;
@@ -918,9 +1124,21 @@ els.productList.addEventListener('click', (event) => {
   if (!button) return;
   selectCode(button.dataset.code);
 });
+els.productList.addEventListener('mouseover', (event) => {
+  const button = event.target.closest('[data-code]');
+  if (!button) {
+    hideRangeTip();
+    return;
+  }
+  showRangeTip(button);
+});
+els.productList.addEventListener('mouseleave', hideRangeTip);
+els.productList.addEventListener('scroll', hideRangeTip, { passive: true });
 els.searchInput.addEventListener('input', renderProductList);
+els.filterSelect.addEventListener('change', renderProductList);
 els.clearSearchButton.addEventListener('click', () => {
   els.searchInput.value = '';
+  els.filterSelect.value = '';
   renderProductList();
 });
 els.pendingButton.addEventListener('click', nextPending);
@@ -929,7 +1147,9 @@ els.copyCodeButton.addEventListener('click', async () => {
   if (!product) return;
   await navigator.clipboard.writeText(product.codigo);
 });
-els.skipButton.addEventListener('click', toggleSkip);
+els.skipButton.addEventListener('click', quitarFaltante);
+els.buyButton.addEventListener('click', toggleBuy);
+els.nextOnlyButton.addEventListener('click', markFaltanteNext);
 els.clearRangesButton.addEventListener('click', clearRanges);
 els.quickBaseButton.addEventListener('click', () => {
   els.qtyInput.value = '1';
@@ -941,9 +1161,22 @@ els.rangeForm.addEventListener('submit', (event) => {
 });
 els.doneNextButton.addEventListener('click', nextPending);
 els.rangesWrap.addEventListener('click', (event) => {
-  const button = event.target.closest('[data-remove]');
+  const button = event.target.closest('button');
   if (!button) return;
-  removeRange(button.dataset.remove);
+  if (button.dataset.edit) startEdit(button.dataset.edit);
+  else if (button.dataset.save) saveEdit(button.dataset.save);
+  else if (button.dataset.cancel) cancelEdit();
+  else if (button.dataset.remove) removeRange(button.dataset.remove);
+});
+els.rangesWrap.addEventListener('keydown', (event) => {
+  if (editingQty === null) return;
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    saveEdit(editingQty);
+  } else if (event.key === 'Escape') {
+    event.stopPropagation();
+    cancelEdit();
+  }
 });
 els.importButton.addEventListener('click', () => els.fileInput.click());
 els.fileInput.addEventListener('change', (event) => importProgress(event.target.files[0]));
@@ -959,6 +1192,11 @@ document.addEventListener('keydown', (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
     event.preventDefault();
     els.qtyInput.focus();
+  }
+  const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName);
+  if ((event.key === 'c' || event.key === 'C') && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault();
+    toggleBuy();
   }
 });
 
